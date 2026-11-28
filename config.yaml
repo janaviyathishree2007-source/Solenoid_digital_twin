@@ -1,0 +1,41 @@
+sim:
+  fs: 1000                # Hz, per paper §3.3
+  duration: 0.5           # s per run (500 samples)
+  n_runs_per_condition: 200
+  supply_pressure_nom: 600000.0   # Pa (6 bar)
+  supply_pressure_jitter: 0.10 # ±10%
+  ambient_temp_nom: 298.15     # K
+  ambient_temp_jitter: 5.0     # ±5 K
+  switch_freq_nom: 10.0        # Hz PWM
+  switch_freq_jitter: 0.15
+
+valve:
+  R_nom: 12.0             # ohm
+  L0: 0.08                # H (open)
+  L1: 0.14                # H (closed)
+  m: 0.015                # kg plunger
+  k_spring: 120.0         # N/m
+  c_damp: 1.5             # N·s/m nominal
+  x0: 0.002              # m preload
+  x_max: 0.00008           # m stroke
+  F_mag_max: 6.0          # N at nominal current
+  C_d_nom: 0.62
+  A_seat: 0.000314         # m^2
+  P_down_init: 100000.0      # Pa
+
+faults:
+  sticking:      [2.0, 5.0, 10.0]     # c multipliers
+  coil:          [0.10, 0.25, 0.50]   # R fractional increase
+  blockage:      [0.15, 0.35, 0.60]   # Cd fractional decrease
+
+train:
+  window: 500
+  batch_size: 32
+  lr: 0.0005
+  epochs: 100
+  patience: 15
+  hidden: 64
+  layers: 2
+  lambda_phys: 0.01
+  lambda_sweep: [0.001, 0.01, 0.1]
+  seed: 42
